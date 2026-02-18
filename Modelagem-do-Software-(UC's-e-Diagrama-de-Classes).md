@@ -1,6 +1,6 @@
 ---
 
-![Diagrama_casos_de_uso][(https://raw.githubusercontent.com/HG0304/CC5511-SIRIUS/refs/heads/main/Fluxogramas/Diagrama_de_caso_de_uso.png)](https://github.com/JnSGoncalves/Modelagem-de-Software/blob/c771644bbec0722d33f3c39df11abf2b56fc31e6/diagramas/Cliente_Validador_Pgto.drawio.png)
+![Diagrama_casos_de_uso](https://github.com/JnSGoncalves/Modelagem-de-Software/blob/c771644bbec0722d33f3c39df11abf2b56fc31e6/diagramas/Cliente_Validador_Pgto.drawio.png)
 
 ## Caso de Uso 1: Cadastrar Clientes
 - **Ator Principal:** Cliente

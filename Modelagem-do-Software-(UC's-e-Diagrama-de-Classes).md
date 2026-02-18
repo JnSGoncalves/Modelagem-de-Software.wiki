@@ -2,6 +2,8 @@
 
 ![Diagrama_casos_de_uso](https://github.com/JnSGoncalves/Modelagem-de-Software/blob/c771644bbec0722d33f3c39df11abf2b56fc31e6/diagramas/Cliente_Validador_Pgto.drawio.png)
 
+(https://github.com/JnSGoncalves/Modelagem-de-Software/blob/5beaa2d41550bb86a374700236b29e28047b313b/diagramas/user_cases_1.drawio.png)
+
 ## Caso de Uso 1: Cadastrar Clientes
 - **Ator Principal:** Cliente
 - **Descrição:** O cliente realiza o cadastro no sistema, preenchendo seus dados pessoais e confirmando seu email.

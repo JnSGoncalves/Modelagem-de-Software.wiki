@@ -6,7 +6,7 @@
 - **Ator Principal:** Cliente
 - **Descrição:** O cliente realiza o cadastro no sistema, preenchendo seus dados pessoais e confirmando seu email.
 - **Pré-condição:** O cliente não possui cadastro no sistema, todas as informações sobre filmes são consultadas presencialmente, e compras de ingressos simples (se disponíveis) são realizadas somente no balcão.
-- **Pós-condição:** Cadastrar cliente no sistema,.
+- **Pós-condição:** Cliente cadastrado no sistema.
 - **Fluxo Principal:**
   1. O cliente insere seu email.
   2. O sistema envia um email com um código único de confirmação.

@@ -21,6 +21,25 @@
 
 ---
 
+## Caso de Uso 2: Cadastrar no Programa de Fidelidade
+- **Ator Principal:** Cliente
+- **Descrição:** O cliente realiza o cadastro no programa de fidelidade, inserindo informações de cartão para faturamento das mensalidades.
+- **Pré-condição:** O cliente não é cadastro no programa de fidelidade.
+- **Pós-condição:** Cliente cadastrado no programa, tendo acesso aos benefícios.
+- **Fluxo Principal:**
+  1. O cliente entra na área do programa de fidelidade.
+  2. O cliente clica no botão "aderir".
+  3. O cliente preenche as informações do cartão de crédito.
+  4. O sistema verifica se os dados são válidos.
+  5. O sistema verifica se a cobrança pode ser realizada.
+  6. O sistema envia um email com os detalhes da contratação.
+- **Fluxo de Erro:**
+  - Caso os dados sejam inválidos ou não estejam no formato especificado, o sistema exibe uma mensagem de erro.
+  - Caso o cartão não possua limite disponível, o sistema exibe uma mensagem informando que a cobrança não pode ser efetuada
+
+
+---
+
 ## Caso de Uso 3: Reservar Ingresso
 - **Ator Principal:** Cliente, Sistema de Pagamento e Validador de Documentos
 - **Descrição:** O cliente pode comprar ingressos escolhendo a sessão e o assento

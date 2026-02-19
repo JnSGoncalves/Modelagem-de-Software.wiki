@@ -1,6 +1,6 @@
 ---
 
-![Diagrama_casos_de_uso](https://github.com/JnSGoncalves/Modelagem-de-Software/blob/2d4d70f3b6e358ace2a7560d598b6b5d661f17a9/diagramas/user_cases_2.drawio.png)
+![Diagrama_casos_de_uso](https://github.com/JnSGoncalves/Modelagem-de-Software/blob/93dba451ad7de9711f4081835afabda81e398ed2/diagramas/user_cases_3.png)
 
 ## Caso de Uso 1: Cadastrar Clientes
 - **Ator Principal:** Cliente

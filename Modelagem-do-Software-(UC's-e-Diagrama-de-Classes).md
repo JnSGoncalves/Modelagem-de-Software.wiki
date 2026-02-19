@@ -15,8 +15,8 @@
   5. O sistema verifica se os dados são válidos e únicos.
   6. O sistema armazena os dados no banco de dados e finaliza o cadastro.
 - **Fluxo de Erro:**
-  - Caso os dados sejam inválidos ou não estejam no formato especificado, o sistema exibe uma mensagem de erro.
-  - Caso os dados únicos (email e cpf) já existam na base de dados o sistema informa que já existe uma conta vinculada ao email e/ou cpf.
+  - Caso os dados sejam inválidos ou não estejam no formato especificado, o sistema exibe uma mensagem de erro e retorna ao passo 1 do fluxo principal.
+  - Caso os dados únicos (email e cpf) já existam na base de dados o sistema informa que já existe uma conta vinculada ao email e/ou cpf e retorna ao passo 1 do fluxo principal.
 
 
 ---
@@ -34,8 +34,8 @@
   5. O sistema verifica se a cobrança pode ser realizada.
   6. O sistema envia um email com os detalhes da contratação.
 - **Fluxo de Erro:**
-  - Caso os dados sejam inválidos, o sistema exibe uma mensagem de erro e volta ao passo 3 do fluxo principal.
-  - Caso o cartão não possua limite disponível, o sistema exibe uma mensagem informando que a cobrança não pode ser efetuada e volta ao passo 3 do fluxo principal.
+  - Caso os dados sejam inválidos, o sistema exibe uma mensagem de erro e retorna ao passo 3 do fluxo principal.
+  - Caso o cartão não possua limite disponível, o sistema exibe uma mensagem informando que a cobrança não pode ser efetuada e retorna ao passo 3 do fluxo principal.
 
 
 ---
@@ -62,7 +62,7 @@
   - Caso o validador não aprove os documentos os ingressos reservados ficam novamente à disposição.
   - Caso o pagamento não seja aprovado, o sistema pede que o usuario tente outra forma de pagamento.
 - **Fluxo de Erro:**
-  - Caso os dados de pagamento sejam inválidos, o sistema exibe uma mensagem de erro e volta ao passo 6 do fluxo principal.
+  - Caso os dados de pagamento sejam inválidos, o sistema exibe uma mensagem de erro e retorna ao passo 6 do fluxo principal.
 
 
 ---
@@ -81,7 +81,7 @@
 
 ---
 
-## Caso de Uso 4: Visualizar Ingressos Reservados
+## Caso de Uso 5: Visualizar Ingressos Reservados
 - **Ator Principal:** Cliente
 - **Descrição:** O Cliente visualiza ou exporta os ingressos adquiridos.
 - **Pré-condição:** Transação necessitando de validação.
@@ -97,7 +97,7 @@
 
 ---
 
-## Caso de Uso 5: Cadastrar Administrador
+## Caso de Uso 6: Cadastrar Administrador
 - **Ator Principal:** Administrador
 - **Descrição:** Permitir o cadastro de novos administradores no sistema por meio do aplicativo administrativo.
 - **Pré-condição:** Administrador sem acesso ao sistema.
@@ -116,7 +116,7 @@
 
 ---
 
-## Caso de Uso 6: Cadastrar Cinema
+## Caso de Uso 7: Cadastrar Cinema
 - **Ator Principal:** Administrador
 - **Descrição:** Permitir o cadastro de unidades de cinema no sistema.
 - **Pré-condição:** O cinema não estar cadastrado no sistema.
@@ -135,7 +135,7 @@
 
 ---
 
-## Caso de Uso 7: Gerenciar Filme
+## Caso de Uso 8: Gerenciar Filme
 - **Ator Principal:** Administrador
 - **Descrição:** Permitir o cadastro, edição ou remoção de filmes no sistema.
 - **Pré-condição:** O administrador estar logado no sistema.
@@ -157,7 +157,7 @@
 
 ---
 
-## Caso de Uso 8: Gerenciar Sessão
+## Caso de Uso 9: Gerenciar Sessão
 - **Ator Principal:** Administrador
 - **Descrição:** Permitir a criação, edição ou remoção de sessões de filmes.
 - **Pré-condição:** Filme cadastrado.
@@ -178,7 +178,7 @@
 
 ---
 
-## Caso de Uso 9: Gerenciar Melhores Assentos
+## Caso de Uso 10: Gerenciar Melhores Assentos
 - **Ator Principal:** Administrador
 - **Descrição:** Permitir a definição, atualização ou remoção da configuração dos melhores assentos de uma sessão.
 - **Pré-condição:** Sessão cadastrada.
@@ -199,7 +199,7 @@
 
 ---
 
-## Caso de Uso 10: Emitir Relatório Consolidado
+## Caso de Uso 11: Emitir Relatório Consolidado
 - **Ator Principal:** Administrador
 - **Descrição:** Permitir a geração de relatórios consolidados com dados do sistema.
 - **Pré-condição:** Existirem dados disponíveis.
@@ -216,7 +216,7 @@
 
 ---
 
-## Caso de Uso 11: Listar Filmes
+## Caso de Uso 12: Listar Filmes
 - **Ator Principal:** Ancine
 - **Descrição:** Permitir que a Ancine visualize a lista de filmes cadastrados no sistema.
 - **Pré-condição:** Existirem filmes cadastrados.
@@ -231,7 +231,7 @@
 
 ---
 
-## Caso de Uso 12: Receber Relatórios
+## Caso de Uso 13: Receber Relatórios
 - **Ator Principal:** Ancine
 - **Descrição:** Permitir que a Ancine receba relatórios enviados pelo administrador.
 - **Pré-condição:** Existirem relatórios gerados no sistema.

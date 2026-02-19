@@ -77,3 +77,153 @@
 
 
 ---
+
+## Caso de Uso 5: Cadastrar Administrador
+- **Ator Principal:** Administrador
+- **Descrição:** Permitir o cadastro de novos administradores no sistema por meio do aplicativo administrativo.
+- **Pré-condição:** Administrador sem acesso ao sistema.
+- **Pós-condição:** Novo administrador cadastrado.
+- **Fluxo Principal:**
+  1. O administrador acessa o app administrativo.
+  2. O administrador seleciona a opção **Cadastrar Administrador**.
+  3. O sistema exibe o formulário de cadastro.
+  4. O administrador preenche os dados solicitados.
+  5. O administrador confirma o cadastro.
+  6. O sistema valida os dados.
+  7. O sistema salva o novo administrador.
+- **Fluxo de Erro:**
+  - Caso o CPF já esteja cadastrado ou seja inválido, o sistema notifica o erro e retorna ao passo 2 do fluxo principal.
+
+
+---
+
+## Caso de Uso 6: Cadastrar Cinema
+- **Ator Principal:** Administrador
+- **Descrição:** Permitir o cadastro de unidades de cinema no sistema.
+- **Pré-condição:** O cinema não estar cadastrado no sistema.
+- **Pós-condição:** Cinema cadastrado.
+- **Fluxo Principal:**
+  1. O administrador acessa o app administrativo.
+  2. O administrador seleciona a opção **Cadastrar Cinema**.
+  3. O sistema exibe o formulário de cadastro do cinema.
+  4. O administrador preenche os dados solicitados.
+  5. O administrador confirma o cadastro.
+  6. O sistema valida as informações.
+  7. O sistema salva os dados do cinema.
+- **Fluxo de Erro:**
+  - Caso os dados sejam inválidos ou o cinema já esteja cadastrado, o sistema notifica o erro e retorna ao passo 2 do fluxo principal.
+
+
+---
+
+## Caso de Uso 7: Gerenciar Filme
+- **Ator Principal:** Administrador
+- **Descrição:** Permitir o cadastro, edição ou remoção de filmes no sistema.
+- **Pré-condição:** O administrador estar logado no sistema.
+- **Pós-condição:** Filme cadastrado, atualizado ou removido com sucesso.
+- **Fluxo Principal:**
+  1. O administrador acessa o aplicativo administrativo.
+  2. O administrador seleciona a opção **Gerenciar Filme**.
+  3. O sistema exibe a lista de filmes cadastrados.
+  4. O administrador escolhe uma das ações: Cadastrar, Editar ou Remover filme.
+  5. O sistema solicita os dados do filme conforme a ação escolhida.
+  6. O administrador informa ou confirma os dados do filme.
+  7. O sistema valida as informações fornecidas.
+  8. O sistema realiza a operação solicitada.
+  9. O sistema exibe uma mensagem de confirmação.
+- **Fluxos de Erro:**
+  - Caso existam dados inválidos ou incompletos, o sistema exibe uma mensagem de erro e retorna ao passo 6.
+  - Caso o filme não exista ao tentar editar ou remover, o sistema exibe erro e retorna ao passo 3.
+
+
+---
+
+## Caso de Uso 8: Gerenciar Sessão
+- **Ator Principal:** Administrador
+- **Descrição:** Permitir a criação, edição ou remoção de sessões de filmes.
+- **Pré-condição:** Filme cadastrado.
+- **Pós-condição:** Sessão registrada.
+- **Fluxo Principal:**
+  1. O administrador acessa o aplicativo administrativo.
+  2. O administrador seleciona a opção **Gerenciar Sessão**.
+  3. O sistema exibe a lista de sessões cadastradas.
+  4. O administrador seleciona a ação desejada.
+  5. O sistema exibe o formulário ou os dados da sessão.
+  6. O administrador informa ou altera os dados da sessão.
+  7. O administrador confirma a operação.
+  8. O sistema valida as informações.
+  9. O sistema salva as alterações.
+- **Fluxo de Erro:**
+  - Caso existam dados inválidos ou conflito de horário, o sistema notifica o erro e retorna ao passo 3.
+
+
+---
+
+## Caso de Uso 9: Gerenciar Melhores Assentos
+- **Ator Principal:** Administrador
+- **Descrição:** Permitir a definição, atualização ou remoção da configuração dos melhores assentos de uma sessão.
+- **Pré-condição:** Sessão cadastrada.
+- **Pós-condição:** Assentos configurados.
+- **Fluxo Principal:**
+  1. O administrador acessa o aplicativo administrativo.
+  2. O administrador seleciona a opção **Gerenciar Melhores Assentos**.
+  3. O sistema exibe o mapa de assentos da sessão.
+  4. O administrador escolhe a ação desejada.
+  5. O administrador seleciona ou ajusta os assentos.
+  6. O sistema valida a disponibilidade.
+  7. O sistema salva a configuração.
+  8. O sistema exibe confirmação.
+- **Fluxos de Erro:**
+  - Caso os assentos sejam inválidos ou indisponíveis, o sistema exibe erro e retorna ao passo 5.
+  - Caso não exista sessão válida selecionada, o sistema exibe erro e retorna ao passo 3.
+
+
+---
+
+## Caso de Uso 10: Emitir Relatório Consolidado
+- **Ator Principal:** Administrador
+- **Descrição:** Permitir a geração de relatórios consolidados com dados do sistema.
+- **Pré-condição:** Existirem dados disponíveis.
+- **Pós-condição:** Relatório gerado.
+- **Fluxo Principal:**
+  1. O administrador acessa o app administrativo.
+  2. O administrador seleciona a opção **Emitir Relatório Consolidado**.
+  3. O sistema reúne os dados.
+  4. O sistema gera o relatório.
+  5. O sistema exibe o relatório.
+- **Fluxo de Erro:**
+  - Caso existam dados obrigatórios insuficientes, o sistema notifica o erro e retorna ao passo 2.
+
+
+---
+
+## Caso de Uso 11: Listar Filmes
+- **Ator Principal:** Ancine
+- **Descrição:** Permitir que a Ancine visualize a lista de filmes cadastrados no sistema.
+- **Pré-condição:** Existirem filmes cadastrados.
+- **Pós-condição:** Lista de filmes exibida.
+- **Fluxo Principal:**
+  1. A Ancine acessa o sistema.
+  2. A Ancine seleciona a opção **Listar Filmes**.
+  3. O sistema exibe a lista de filmes.
+- **Fluxo de Erro:**
+  - Caso não existam filmes disponíveis, o sistema informa a situação e retorna ao passo 2.
+
+
+---
+
+## Caso de Uso 12: Receber Relatórios
+- **Ator Principal:** Ancine
+- **Descrição:** Permitir que a Ancine receba relatórios enviados pelo administrador.
+- **Pré-condição:** Existirem relatórios gerados no sistema.
+- **Pós-condição:** Relatório recebido pela Ancine.
+- **Fluxo Principal:**
+  1. A Ancine acessa o sistema.
+  2. A Ancine seleciona a opção **Receber Relatórios**.
+  3. O sistema processa a solicitação.
+  4. O sistema disponibiliza o relatório.
+- **Fluxo de Erro:**
+  - Caso o relatório não esteja disponível, o sistema informa o erro e retorna ao passo 2.
+
+
+---

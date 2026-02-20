@@ -30,8 +30,8 @@
   1. O cliente entra na área do programa de fidelidade.
   2. O cliente clica no botão "aderir".
   3. O cliente preenche as informações do cartão de crédito.
-  4. O sistema verifica se os dados são válidos.
-  5. O sistema verifica se a cobrança pode ser realizada.
+  4. O sistema envia os dados para o sistema de pagamento.
+  5. O sistema de pagamento valida a ativação da assinatura.
   6. O sistema envia um email com os detalhes da contratação.
 - **Fluxo de Erro:**
   - Caso os dados sejam inválidos, o sistema exibe uma mensagem de erro e retorna ao passo 3 do fluxo principal.
@@ -46,14 +46,15 @@
 - **Pré-condição:** Cliente cadastrado e logado no sistema.
 - **Pós-condição:** Cliente possui um ou mais ingressos para sessões de filmes.
 - **Fluxo Principal:**
-  1. O cliente escolhe um filme em cartaz na página inicial.
-  2. O cliente escolhe uma sessão.
-  3. O cliente escolhe um ou mais assentos disponíveis.
-  4. O cliente vincula um cpf único à cada um dos assentos escolhidos.
-  5. O cliente escolhe a modalidade de ingresso 'inteira' ou 'meia-entrada' na tela de pagamento.
-  6. O cliente efetua o pagamento inserindo os dados de cartão.
-  7. O sistema de pagamento processa a operação.
-  8. O sistema disponibiliza o(s) ingresso(s) na aba 'meus ingressos'.
+  1. O cliente escolhe o cinema na página incial 
+  2. O cliente escolhe um filme em cartaz.
+  3. O cliente escolhe uma sessão.
+  4. O cliente escolhe um ou mais assentos disponíveis.
+  5. O cliente vincula um cpf único à cada um dos assentos escolhidos.
+  6. O cliente escolhe a modalidade de ingresso 'inteira' ou 'meia-entrada' na tela de pagamento.
+  7. O cliente efetua o pagamento inserindo os dados de cartão.
+  8. O sistema de pagamento processa a operação.
+  9. O sistema disponibiliza o(s) ingresso(s) na aba 'meus ingressos'.
 - **Fluxo Alternativo:**
   - Caso o cliente participe do programa de fidelidade, o sistema disponibiliza a escolha preferencial dos melhores assentos para sessões no mínimo D+2 (2 dias após a data atual).
   - Caso o cliente escolha a modalidade 'meia-entrada', o sistema solicita documentos comprobatórios das condições necessárias.
@@ -87,11 +88,14 @@
 - **Pré-condição:** Transação necessitando de validação.
 - **Pós-condição:** Transação aprovada.
 - **Fluxo Principal:**
-  1. O sistema de pagamento verifica se os dados recebidos são de um cartão válido.
-  2. O sistema de pagamento efetua a cobrança do valor.
-  3. O sistema de pagamento confirma o deferimento da transação.
+  1. O sistema lista todos os ingressos reservados pelo cliente.
+  2. O sistema lista quais ingressos estão com pagamento pendente.
+  3. O cliente seleciona o ingresso que deseja realizar a nova tentativa de pagamento.
+  4. O cliente atualiza os dados de pagamento no sistema de pagamento.
+  5. O sistema de pagamento efetua a cobrança do valor.
+  6. O sistema de pagamento confirma o deferimento da transação.
 - **Fluxo Alternativo:**
-  - Caso o Cliente queira imprimir ou compartilhar um ingresso, o sistema exporta o ingresso em um arquivo.
+  - Caso o Cliente queira imprimir ou compartilhar um ingresso: 1. O cliente seleciona um ingresso pago; 2. O sistema exporta o ingresso em um arquivo.
   - Caso não haja saldo/limite para efetuar a cobrança o sistema de pagamento não aprova a transação.
 
 
@@ -222,27 +226,27 @@
 - **Pré-condição:** Existirem filmes cadastrados.
 - **Pós-condição:** Lista de filmes exibida.
 - **Fluxo Principal:**
-  1. A Ancine acessa o sistema.
-  2. A Ancine seleciona a opção **Listar Filmes**.
+  1. O sistema solicita a lista de filmes para a Ancine.
+  2. A Ancine envia a lista de filmes para o sistema.
   3. O sistema exibe a lista de filmes.
 - **Fluxo de Erro:**
-  - Caso não existam filmes disponíveis, o sistema informa a situação e retorna ao passo 2.
+  - Caso não existam filmes disponíveis, o sistema informa a situação e encerra o fluxo.
 
 
 ---
 
 ## Caso de Uso 13: Receber Relatórios
 - **Ator Principal:** Ancine
-- **Descrição:** Permitir que a Ancine receba relatórios enviados pelo administrador.
-- **Pré-condição:** Existirem relatórios gerados no sistema.
+- **Descrição:** Permitir que a Ancine receba relatórios do sistema.
+- **Pré-condição:** Existirem dados de reservas de ingresso na base de dados.
 - **Pós-condição:** Relatório recebido pela Ancine.
 - **Fluxo Principal:**
-  1. A Ancine acessa o sistema.
-  2. A Ancine seleciona a opção **Receber Relatórios**.
-  3. O sistema processa a solicitação.
-  4. O sistema disponibiliza o relatório.
+  1. O sistema gera o relatório.
+  1. O sistema acessa a base de dados da Ancine.
+  2. O sistema envia o relatório para a Ancine.
+  3. A Ancine confirma o recebimento.
 - **Fluxo de Erro:**
-  - Caso o relatório não esteja disponível, o sistema informa o erro e retorna ao passo 2.
+  - Caso o relatório não possa ser gerado, o sistema informa o erro.
 
 
 ---

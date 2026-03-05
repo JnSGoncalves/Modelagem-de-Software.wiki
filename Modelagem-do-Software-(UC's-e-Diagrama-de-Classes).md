@@ -251,6 +251,9 @@
 
 ---
 # Diagrama de Classe
+
+<img width="4301" height="8192" alt="image" src="https://github.com/user-attachments/assets/43c639be-4963-408b-a21e-3450752b79a9" />
+
 ```mermaid
 ---
 config:
@@ -398,4 +401,5 @@ Filme .. AncineAPI : consulta_registro
 Cinema .. Relatorio : gera
 Filme .. Relatorio : compoe
 Sessao .. Relatorio : compoe
+
 ```

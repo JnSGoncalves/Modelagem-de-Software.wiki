@@ -257,9 +257,11 @@
 
 
 ---
-# Diagrama de sequência
+# Diagramas de Sequência
 
-##UC-01
+## UC-01 – Cadastro de Cliente
+
+```mermaid
 sequenceDiagram
     actor Cliente
     participant Sistema
@@ -288,10 +290,13 @@ sequenceDiagram
     else Código inválido
         Sistema-->>Cliente: erroCodigo()
     end
+```
 
+---
 
-##UC-02
+# UC-02 – Aderir ao Programa de Fidelidade
 
+```mermaid
 sequenceDiagram
     actor Cliente
     participant Sistema
@@ -321,9 +326,13 @@ sequenceDiagram
         SistemaPagamento-->>Sistema: limiteInsuficiente()
         Sistema-->>Cliente: informarLimiteInsuficiente()
     end
+```
 
-##UC-03
+---
 
+# UC-03 – Comprar Ingresso
+
+```mermaid
 sequenceDiagram
     actor Cliente
     participant Sistema
@@ -373,37 +382,13 @@ sequenceDiagram
         SistemaPagamento-->>Sistema: pagamentoRecusado()
         Sistema-->>Cliente: solicitarOutroPagamento()
     end
-##UC-01
+```
 
-sequenceDiagram
-    actor Cliente
-    participant Sistema
-    participant EmailService as "Serviço de Email"
+---
 
-    Cliente->>Sistema: inserirEmail()
+# UC-04 – Processar Pagamento
 
-    Sistema->>EmailService: enviarCodigoConfirmacao(email)
-    EmailService-->>Cliente: receberCodigo()
-
-    Cliente->>Sistema: confirmarCodigo(codigo)
-
-    alt Código válido
-        Sistema-->>Cliente: solicitarDadosPessoais()
-
-        Cliente->>Sistema: enviarDados(nome, cpf, etc)
-
-        Sistema->>Sistema: verificarDadosValidos()
-
-        alt Dados válidos e únicos
-            Sistema-->>Cliente: cadastroConfirmado()
-        else Email ou CPF já existente
-            Sistema-->>Cliente: informarContaExistente()
-        end
-
-    else Código inválido
-        Sistema-->>Cliente: erroCodigo()
-    end
-##UC-04
+```mermaid
 sequenceDiagram
     participant Sistema
     actor SistemaPagamento
@@ -424,10 +409,13 @@ sequenceDiagram
     else Cartão inválido
         SistemaPagamento-->>Sistema: erroCartaoInvalido()
     end
+```
 
+---
 
-##UC-05
+# UC-05 – Gerenciar Ingressos
 
+```mermaid
 sequenceDiagram
     actor Cliente
     participant Sistema
@@ -461,9 +449,13 @@ sequenceDiagram
         Sistema->>Ingresso: gerarArquivoIngresso()
         Sistema-->>Cliente: exportarIngresso()
     end
+```
 
-##UC-13
+---
 
+# UC-13 – Gerar Relatório para ANCINE
+
+```mermaid
 sequenceDiagram
     participant Sistema
     participant Relatorio
@@ -480,7 +472,7 @@ sequenceDiagram
     else Erro ao gerar relatório
         Relatorio-->>Sistema: erro
     end
-
+```
 
 
 

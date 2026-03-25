@@ -49,25 +49,21 @@ sequenceDiagram
     deactivate Sistema
 
     Cliente->>+Sistema: inserirDadosCartao()
-
     Sistema->>+SistemaPagamento: enviarDadosCartao()
 
     alt Cartão válido e com limite
-        SistemaPagamento-->>-Sistema: assinaturaAprovada()
-
+        SistemaPagamento-->>Sistema: assinaturaAprovada()
         Sistema->>+EmailService: enviarEmailConfirmacao()
         EmailService-->>-Cliente: detalhesContratacao()
-
         Sistema-->>Cliente: confirmarCadastroFidelidade()
-
     else Dados inválidos
-        SistemaPagamento-->>-Sistema: erroDadosCartao()
+        SistemaPagamento-->>Sistema: erroDadosCartao()
         Sistema-->>Cliente: informarErroDados()
-
     else Sem limite disponível
-        SistemaPagamento-->>-Sistema: limiteInsuficiente()
+        SistemaPagamento-->>Sistema: limiteInsuficiente()
         Sistema-->>Cliente: informarLimiteInsuficiente()
     end
+    deactivate SistemaPagamento
     deactivate Sistema
 ```
 
@@ -81,9 +77,7 @@ sequenceDiagram
     actor Validador as "Validador de Documentos"
 
     Cliente->>+Sistema: realizarLogin()
-
     Sistema->>Sistema: verificarClienteFidelidade()
-
     alt Cliente fidelidade
         Sistema-->>Cliente: liberarMelhoresAssentos()
     else Cliente comum
@@ -95,9 +89,7 @@ sequenceDiagram
     Cliente->>Sistema: escolherFilme()
     Cliente->>Sistema: escolherSessao()
     Cliente->>Sistema: escolherAssentos()
-
     Cliente->>Sistema: informarCPF()
-
     Cliente->>Sistema: escolherTipoIngresso()
 
     alt Meia entrada
@@ -105,7 +97,6 @@ sequenceDiagram
         Cliente->>Sistema: enviarDocumento()
         Sistema->>+Validador: validarDocumento()
         Validador-->>-Sistema: resultadoValidacao()
-
         alt Documento aprovado
             Sistema-->>Cliente: continuarReserva()
         else Documento rejeitado
@@ -114,16 +105,16 @@ sequenceDiagram
     end
 
     Cliente->>Sistema: inserirDadosCartao()
-
     Sistema->>+SistemaPagamento: enviarDadosCartao()
 
     alt Pagamento aprovado
-        SistemaPagamento-->>-Sistema: confirmarPagamento()
+        SistemaPagamento-->>Sistema: confirmarPagamento()
         Sistema-->>Cliente: disponibilizarIngressos()
     else Pagamento recusado
-        SistemaPagamento-->>-Sistema: pagamentoRecusado()
+        SistemaPagamento-->>Sistema: pagamentoRecusado()
         Sistema-->>Cliente: solicitarOutroPagamento()
     end
+    deactivate SistemaPagamento
     deactivate Sistema
 ```
 
@@ -165,27 +156,25 @@ sequenceDiagram
     actor SistemaPagamento as "Sistema de Pagamento"
 
     Cliente->>+Sistema: acessarMeusIngressos()
-
     Sistema->>+Ingresso: buscarIngressosCliente()
     Ingresso-->>-Sistema: listaIngressos()
-
     Sistema-->>Cliente: mostrarIngressos()
     deactivate Sistema
 
     alt Cliente deseja pagar ingresso pendente
         Cliente->>+Sistema: selecionarIngressoPendente()
-
         Sistema->>+SistemaPagamento: enviarDadosPagamento()
-
+        
         alt Pagamento aprovado
-            SistemaPagamento-->>-Sistema: confirmarTransacao()
+            SistemaPagamento-->>Sistema: confirmarTransacao()
             Sistema->>+Ingresso: atualizarStatusPagamento()
             deactivate Ingresso
             Sistema-->>Cliente: ingressoConfirmado()
         else Sem saldo ou limite
-            SistemaPagamento-->>-Sistema: pagamentoNaoAprovado()
+            SistemaPagamento-->>Sistema: pagamentoNaoAprovado()
             Sistema-->>Cliente: informarFalhaPagamento()
         end
+        deactivate SistemaPagamento
         deactivate Sistema
     end
 

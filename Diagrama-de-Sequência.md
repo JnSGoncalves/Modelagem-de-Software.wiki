@@ -6,18 +6,19 @@ sequenceDiagram
     participant Sistema
     participant EmailService as "Serviço de Email"
 
-    Cliente->>Sistema: inserirEmail()
+    Cliente->>+Sistema: inserirEmail()
 
-    Sistema->>EmailService: enviarCodigoConfirmacao(email)
-    EmailService-->>Cliente: receberCodigo()
+    Sistema->>+EmailService: enviarCodigoConfirmacao(email)
+    EmailService-->>-Cliente: receberCodigo()
+    deactivate Sistema
 
-    Cliente->>Sistema: confirmarCodigo(codigo)
+    Cliente->>+Sistema: confirmarCodigo(codigo)
 
     alt Código válido
         Sistema-->>Cliente: solicitarDadosPessoais()
 
         Cliente->>Sistema: enviarDados(nome, cpf, etc)
-
+        activate Sistema
         Sistema->>Sistema: verificarDadosValidos()
 
         alt Dados válidos e únicos
@@ -25,10 +26,12 @@ sequenceDiagram
         else Email ou CPF já existente
             Sistema-->>Cliente: informarContaExistente()
         end
+        deactivate Sistema
 
     else Código inválido
         Sistema-->>Cliente: erroCodigo()
     end
+    deactivate Sistema
 ```
 
 ## UC-02
@@ -40,29 +43,32 @@ sequenceDiagram
     actor SistemaPagamento as "Sistema de Pagamento"
     participant EmailService as "Serviço de Email"
 
-    Cliente->>Sistema: acessarAreaFidelidade()
-    Cliente->>Sistema: clicarAderir()
+    Cliente->>+Sistema: acessarAreaFidelidade()
+    deactivate Sistema
+    Cliente->>+Sistema: clicarAderir()
+    deactivate Sistema
 
-    Cliente->>Sistema: inserirDadosCartao()
+    Cliente->>+Sistema: inserirDadosCartao()
 
-    Sistema->>SistemaPagamento: enviarDadosCartao()
+    Sistema->>+SistemaPagamento: enviarDadosCartao()
 
     alt Cartão válido e com limite
-        SistemaPagamento-->>Sistema: assinaturaAprovada()
+        SistemaPagamento-->>-Sistema: assinaturaAprovada()
 
-        Sistema->>EmailService: enviarEmailConfirmacao()
-        EmailService-->>Cliente: detalhesContratacao()
+        Sistema->>+EmailService: enviarEmailConfirmacao()
+        EmailService-->>-Cliente: detalhesContratacao()
 
         Sistema-->>Cliente: confirmarCadastroFidelidade()
 
     else Dados inválidos
-        SistemaPagamento-->>Sistema: erroDadosCartao()
+        SistemaPagamento-->>-Sistema: erroDadosCartao()
         Sistema-->>Cliente: informarErroDados()
 
     else Sem limite disponível
-        SistemaPagamento-->>Sistema: limiteInsuficiente()
+        SistemaPagamento-->>-Sistema: limiteInsuficiente()
         Sistema-->>Cliente: informarLimiteInsuficiente()
     end
+    deactivate Sistema
 ```
 
 ## UC-03
@@ -74,7 +80,7 @@ sequenceDiagram
     actor SistemaPagamento as "Sistema de Pagamento"
     actor Validador as "Validador de Documentos"
 
-    Cliente->>Sistema: realizarLogin()
+    Cliente->>+Sistema: realizarLogin()
 
     Sistema->>Sistema: verificarClienteFidelidade()
 
@@ -83,8 +89,9 @@ sequenceDiagram
     else Cliente comum
         Sistema-->>Cliente: mostrarAssentosDisponiveis()
     end
+    deactivate Sistema
 
-    Cliente->>Sistema: escolherCinema()
+    Cliente->>+Sistema: escolherCinema()
     Cliente->>Sistema: escolherFilme()
     Cliente->>Sistema: escolherSessao()
     Cliente->>Sistema: escolherAssentos()
@@ -96,8 +103,8 @@ sequenceDiagram
     alt Meia entrada
         Sistema-->>Cliente: solicitarDocumento()
         Cliente->>Sistema: enviarDocumento()
-        Sistema->>Validador: validarDocumento()
-        Validador-->>Sistema: resultadoValidacao()
+        Sistema->>+Validador: validarDocumento()
+        Validador-->>-Sistema: resultadoValidacao()
 
         alt Documento aprovado
             Sistema-->>Cliente: continuarReserva()
@@ -108,15 +115,16 @@ sequenceDiagram
 
     Cliente->>Sistema: inserirDadosCartao()
 
-    Sistema->>SistemaPagamento: enviarDadosCartao()
+    Sistema->>+SistemaPagamento: enviarDadosCartao()
 
     alt Pagamento aprovado
-        SistemaPagamento-->>Sistema: confirmarPagamento()
+        SistemaPagamento-->>-Sistema: confirmarPagamento()
         Sistema-->>Cliente: disponibilizarIngressos()
     else Pagamento recusado
-        SistemaPagamento-->>Sistema: pagamentoRecusado()
+        SistemaPagamento-->>-Sistema: pagamentoRecusado()
         Sistema-->>Cliente: solicitarOutroPagamento()
     end
+    deactivate Sistema
 ```
 
 ## UC-04
@@ -126,8 +134,9 @@ sequenceDiagram
     participant Sistema
     actor SistemaPagamento
 
-    Sistema->>SistemaPagamento: enviarDadosCartao(dadosCartao)
+    Sistema->>+SistemaPagamento: enviarDadosCartao(dadosCartao)
 
+    activate SistemaPagamento
     SistemaPagamento->>SistemaPagamento: validarCartao(dadosCartao)
 
     alt Cartão válido
@@ -142,6 +151,8 @@ sequenceDiagram
     else Cartão inválido
         SistemaPagamento-->>Sistema: erroCartaoInvalido()
     end
+    deactivate SistemaPagamento
+    deactivate SistemaPagamento
 ```
 
 ## UC-05
@@ -153,32 +164,37 @@ sequenceDiagram
     participant Ingresso
     actor SistemaPagamento as "Sistema de Pagamento"
 
-    Cliente->>Sistema: acessarMeusIngressos()
+    Cliente->>+Sistema: acessarMeusIngressos()
 
-    Sistema->>Ingresso: buscarIngressosCliente()
-    Ingresso-->>Sistema: listaIngressos()
+    Sistema->>+Ingresso: buscarIngressosCliente()
+    Ingresso-->>-Sistema: listaIngressos()
 
     Sistema-->>Cliente: mostrarIngressos()
+    deactivate Sistema
 
     alt Cliente deseja pagar ingresso pendente
-        Cliente->>Sistema: selecionarIngressoPendente()
+        Cliente->>+Sistema: selecionarIngressoPendente()
 
-        Sistema->>SistemaPagamento: enviarDadosPagamento()
+        Sistema->>+SistemaPagamento: enviarDadosPagamento()
 
         alt Pagamento aprovado
-            SistemaPagamento-->>Sistema: confirmarTransacao()
-            Sistema->>Ingresso: atualizarStatusPagamento()
+            SistemaPagamento-->>-Sistema: confirmarTransacao()
+            Sistema->>+Ingresso: atualizarStatusPagamento()
+            deactivate Ingresso
             Sistema-->>Cliente: ingressoConfirmado()
         else Sem saldo ou limite
-            SistemaPagamento-->>Sistema: pagamentoNaoAprovado()
+            SistemaPagamento-->>-Sistema: pagamentoNaoAprovado()
             Sistema-->>Cliente: informarFalhaPagamento()
         end
+        deactivate Sistema
     end
 
     alt Cliente deseja exportar ingresso
-        Cliente->>Sistema: selecionarIngressoPago()
-        Sistema->>Ingresso: gerarArquivoIngresso()
+        Cliente->>+Sistema: selecionarIngressoPago()
+        Sistema->>+Ingresso: gerarArquivoIngresso()
+        Ingresso-->>-Sistema: arquivo
         Sistema-->>Cliente: exportarIngresso()
+        deactivate Sistema
     end
 ```
 
@@ -191,13 +207,16 @@ sequenceDiagram
     participant AncineAPI
     actor Ancine
 
-    Sistema->>Relatorio: gerarRelatorio()
+    Sistema->>+Relatorio: gerarRelatorio()
 
     alt Relatório gerado com sucesso
-        Sistema->>AncineAPI: enviarRelatorio(relatorio)
-        AncineAPI->>Ancine: enviarRelatorio(relatorio)
-        Ancine-->>AncineAPI: confirmarRecebimento()
-        AncineAPI-->>Sistema: confirmação
+        Relatorio-->>-Sistema: sucesso
+        activate Sistema
+        Sistema->>+AncineAPI: enviarRelatorio(relatorio)
+        AncineAPI->>+Ancine: enviarRelatorio(relatorio)
+        Ancine-->>-AncineAPI: confirmarRecebimento()
+        AncineAPI-->>-Sistema: confirmação
+        deactivate Sistema
     else Erro ao gerar relatório
         Relatorio-->>Sistema: erro
     end

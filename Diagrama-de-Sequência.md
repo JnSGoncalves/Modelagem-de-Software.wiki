@@ -192,7 +192,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Admin as Administrador
-    participant App as Aplicativo Administrativo
+    participant App as Interface Admin.
     participant Sistema as Sistema
     participant DB as Banco de Dados
 
@@ -218,7 +218,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Admin as Administrador
-    participant App as Aplicativo Administrativo
+    participant App as Interface Admin.
     participant Sistema as Sistema
 
     Admin->>App: Seleciona "Cadastrar Cinema"
@@ -235,7 +235,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Admin as Administrador
-    participant App as Aplicativo Administrativo
+    participant App as Interface Admin.
     participant Sistema as Sistema
     participant Ancine as AncineAPI
 
@@ -256,7 +256,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Admin as Administrador
-    participant App as Aplicativo Administrativo
+    participant App as Interface Admin.
     participant Sistema as Sistema
 
     Admin->>App: Seleciona "Gerenciar Sessão"
@@ -283,7 +283,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Admin as Administrador
-    participant App as Aplicativo Administrativo
+    participant App as Interface Admin.
     participant Sistema as Sistema
     participant Sala as Sala / Sessão
 
@@ -302,7 +302,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Admin as Administrador
-    participant App as Aplicativo Administrativo
+    participant App as Interface Admin.
     participant Sistema as Sistema
     participant Relatorio as Relatorio (Classe)
 

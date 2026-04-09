@@ -187,6 +187,152 @@ sequenceDiagram
     end
 ```
 
+## UC-06
+
+```mermaid
+sequenceDiagram
+    actor Admin as Administrador
+    participant App as Aplicativo Administrativo
+    participant Sistema as Sistema
+    participant DB as Banco de Dados
+
+    Admin->>App: Acessa "Cadastrar Administrador"
+    App->>Sistema: Solicita formulário de cadastro
+    Sistema-->>App: Retorna formulário
+    Admin->>App: Preenche dados (CPF, Nome, etc.) e confirma
+    App->>Sistema: Envia dados para validação (CPF único)
+    
+    alt Dados Válidos
+        Sistema->>DB: Salva novo Administrador
+        DB-->>Sistema: Confirma gravação
+        Sistema-->>App: Exibe mensagem de sucesso
+        App-->>Admin: Cadastro realizado com sucesso
+    else CPF Inválido ou Já Cadastrado
+        Sistema-->>App: Notifica erro (CPF duplicado/inválido)
+        App-->>Admin: Exibe mensagem de erro e retorna ao formulário
+    end
+```
+
+## UC-07
+
+```mermaid
+sequenceDiagram
+    actor Admin as Administrador
+    participant App as Aplicativo Administrativo
+    participant Sistema as Sistema
+
+    Admin->>App: Seleciona "Cadastrar Cinema"
+    App->>Sistema: Solicita formulário de cinema
+    Admin->>App: Preenche Nome e Endereço
+    Admin->>App: Confirma cadastro
+    App->>Sistema: Valida informações e verifica duplicidade
+    Sistema->>Sistema: Armazena dados do cinema
+    Sistema-->>Admin: Confirmação de cinema cadastrado
+```
+
+## UC-08
+
+```mermaid
+sequenceDiagram
+    actor Admin as Administrador
+    participant App as Aplicativo Administrativo
+    participant Sistema as Sistema
+    participant Ancine as AncineAPI
+
+    Admin->>App: Seleciona "Gerenciar Filme"
+    App->>Sistema: Solicita lista de filmes
+    Sistema->>Ancine: Consulta lista oficial de títulos
+    Ancine-->>Sistema: Retorna títulos disponíveis
+    Sistema-->>App: Exibe lista de filmes
+    Admin->>App: Escolhe ação (Cadastrar/Editar/Remover)
+    Admin->>App: Informa/Confirma dados do filme
+    App->>Sistema: Valida dados
+    Sistema->>Sistema: Realiza operação (CRUD)
+    Sistema-->>Admin: Mensagem de confirmação de sucesso
+```
+
+## UC-09
+
+```mermaid
+sequenceDiagram
+    actor Admin as Administrador
+    participant App as Aplicativo Administrativo
+    participant Sistema as Sistema
+
+    Admin->>App: Seleciona "Gerenciar Sessão"
+    App->>Sistema: Solicita lista de sessões
+    Sistema-->>App: Exibe sessões cadastradas
+    Admin->>App: Seleciona ação e informa dados (Filme, Sala, Horário)
+    App->>Sistema: Envia dados para validação
+    
+    critical Validação de Conflito
+        Sistema->>Sistema: Verifica disponibilidade da Sala no horário
+    end
+
+    alt Sem Conflitos
+        Sistema->>Sistema: Salva/Atualiza Sessão
+        Sistema-->>Admin: Alterações salvas com sucesso
+    else Conflito de Horário ou Dados Inválidos
+        Sistema-->>App: Notifica erro de conflito
+        App-->>Admin: Exibe erro e retorna ao início
+    end
+```
+
+## UC-10
+
+```mermaid
+sequenceDiagram
+    actor Admin as Administrador
+    participant App as Aplicativo Administrativo
+    participant Sistema as Sistema
+    participant Sala as Sala / Sessão
+
+    Admin->>App: Seleciona "Gerenciar Melhores Assentos"
+    App->>Sistema: Solicita mapa de assentos da sessão
+    Sistema->>Sala: Consulta disponibilidade física
+    Sala-->>App: Retorna mapa de assentos
+    Admin->>App: Ajusta assentos preferenciais
+    App->>Sistema: Solicita gravação da configuração
+    Sistema->>Sistema: Valida disponibilidade dos assentos escolhidos
+    Sistema-->>Admin: Exibe confirmação de salvamento
+```
+
+## UC-11
+
+```mermaid
+sequenceDiagram
+    actor Admin as Administrador
+    participant App as Aplicativo Administrativo
+    participant Sistema as Sistema
+    participant Relatorio as Relatorio (Classe)
+
+    Admin->>App: Seleciona "Emitir Relatório Consolidado"
+    App->>Sistema: Solicita consolidação de dados (Período/Tipo)
+    Sistema->>Sistema: Reúne dados de Vendas, Renda e Ingressos
+    Sistema->>Relatorio: Instancia e gera relatório específico
+    Relatorio-->>Sistema: Retorna documento/dados formatados
+    Sistema-->>App: Exibe relatório consolidado
+    App-->>Admin: Apresenta resultados na tela
+```
+
+## UC-12
+
+```mermaid
+sequenceDiagram
+    participant Sistema as Sistema
+    participant Ancine as AncineAPI
+
+    Sistema->>Ancine: Solicita lista oficial de filmes cadastrados
+    
+    alt Filmes Disponíveis
+        Ancine-->>Sistema: Envia lista de filmes (Títulos e Registros)
+        Sistema->>Sistema: Exibe/Disponibiliza lista para o Administrador
+    else Sem Filmes
+        Ancine-->>Sistema: Retorna lista vazia
+        Sistema->>Sistema: Informa ausência de títulos e encerra fluxo
+    end
+```
+
 ## UC-13
 
 ```mermaid

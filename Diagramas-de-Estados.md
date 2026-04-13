@@ -172,7 +172,7 @@ stateDiagram-v2
 stateDiagram-v2
     direction TB
 
-    [*] --> SendoGerado: Administrador solicita consolidado (CU11)
+    [*] --> SendoGerado: Administrador solicita consolidado
     
     state SendoGerado {
         [*] --> ColetandoDados: acessarDadosSessoes()

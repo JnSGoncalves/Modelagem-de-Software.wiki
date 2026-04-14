@@ -189,3 +189,135 @@ stateDiagram-v2
 
     Pronto --> [*]: Fechar Relatório
 ```
+
+---
+## Diagrama de estados da Classe "Ancine API"
+```mermaid
+stateDiagram-v2
+    direction TB
+
+    [*] --> Ociosa
+    
+    Ociosa --> ProcessandoEnvio : informarDados(dadosSessao)
+    
+    state ProcessandoEnvio {
+        [*] --> Formatando
+        Formatando --> Transmitindo : enviar()
+        Transmitindo --> ValidandoProtocolo : receberConfirmacao()
+    }
+
+    ProcessandoEnvio --> Finalizada : [sucesso / falha]
+    Finalizada --> Ociosa : finalizarConexao()
+    
+    Ociosa --> [*]
+```
+
+---
+## Diagrama de estados da Classe "Cliente"
+```mermaid
+stateDiagram-v2
+    direction TB
+
+    [*] --> ValidandoEmail : cadastrar(email)
+    
+    state ValidandoEmail {
+        [*] --> CodigoEnviado : enviarEmail(codigo)
+        CodigoEnviado --> EmailConfirmado : confirmarEmail(codigo)
+        EmailConfirmado --> PreenchendoDados : [codigo valido]
+        PreenchendoDados --> ContaAtiva : salvar()
+        CodigoEnviado --> [*] : [cancelar/codigo invalido]
+    }
+
+    ContaAtiva --> GerenciandoFidelidade : aderirProgramaFidelidade(dadosCartao)
+    GerenciandoFidelidade --> ContaAtiva : [isFidelidade = true]
+
+    state ContaAtiva {
+        [*] --> Disponivel
+        
+        state InteracaoIngresso {
+            [*] --> Opcoes
+            Opcoes --> Reservando : reservarIngresso()
+            Reservando --> Pagando : realizarPagamento()
+            Pagando --> Opcoes : [sucesso]
+            
+            Opcoes --> Visualizando : visualizarIngressos()
+            Visualizando --> Exportando : exportarIngresso()
+            Exportando --> Opcoes
+            
+            Opcoes --> Cancelando : cancelarReserva()
+            Cancelando --> Opcoes
+        }
+        
+        Disponivel --> InteracaoIngresso
+        InteracaoIngresso --> Disponivel : fecharMenu()
+    }
+
+    ContaAtiva --> [*] : [excluirConta]
+```
+
+---
+## Diagrama de estados da Classe "Ingresso"
+```mermaid
+stateDiagram-v2
+    direction TB
+
+    [*] --> Disponivel : gerar_ingresso()
+    
+    state Disponivel {
+        [*] --> AguardandoSelecao : do / aguardar_selecao()
+    }
+
+    Disponivel --> Reservado : reservar() / reservarIngresso()
+    
+    state Reservado {
+        [*] --> Bloqueado : do / bloquear_assento()
+    }
+
+    Reservado --> ProcessandoPagamento : confirmarPagamento() / realizarPagamento()
+    
+    state ProcessandoPagamento {
+        [*] --> Verificando : do / verificar_transacao()
+    }
+
+    ProcessandoPagamento --> Reservado : [pagamento_recusado]
+    ProcessandoPagamento --> Pago : [pagamento_aprovado] / emitir_recibo()
+
+    state Pago {
+        [*] --> VerificandoTipo : do / verificar_tipo_ingresso()
+    }
+
+    Pago --> Confirmado : [inteira]
+    Pago --> ValidandoDocumento : [meia_entrada] / solicitar_doc()
+
+    state ValidandoDocumento {
+        [*] --> EmAnalise : do / validar_documento()
+    }
+
+    ValidandoDocumento --> Confirmado : [doc_valido]
+    ValidandoDocumento --> Cancelado : [doc_invalido]
+
+    Confirmado --> [*] : visualizarIngresso() / exportarIngresso()
+
+    Reservado --> Cancelado : cancelarReserva()
+    Cancelado --> Disponivel : do / liberar_assento()
+```
+
+---
+## Diagrama de estados da Classe "Validador de Documentos"
+```mermaid
+stateDiagram-v2
+    [*] --> Processando
+
+    Processando: Analise de Documento
+    Processando: do / verificar_autenticidade()
+    Processando --> Resultado : finalizar_analise() [analise_concluida]
+    Processando --> Final : rejeitar_documento() [documento_invalido]
+
+    Resultado: Resultado da Analise
+    Resultado: do / emitir_veredito()
+    Resultado --> Final : concluir_processo()
+
+    Final: Processo Encerrado
+    Final --> [*]
+
+```

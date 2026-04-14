@@ -303,6 +303,33 @@ stateDiagram-v2
 ```
 
 ---
+## Diagrama de estados da Classe "Pagamento API"
+```mermaid
+stateDiagram-v2
+    direction TB
+
+    [*] --> Processando : realizarPagamento()
+
+    Processando: Validando Cartão
+    Processando: do / verificar_validade_cartao()
+    Processando --> Cobranca : realizar_cobranca() [cartao_valido]
+    Processando --> Falha : [cartao_invalido]
+
+    Cobranca: Efetuando Débito
+    Cobranca: do / processar_transacao()
+    Cobranca --> Sucesso : confirmar_deferimento() [pagamento_confirmado]
+    Cobranca --> Falha : [saldo_insuficiente]
+
+    Sucesso: Pagamento Aprovado
+    Sucesso --> [*]
+
+    Falha: Pagamento Recusado
+    Falha --> [*]
+```
+
+
+
+---
 ## Diagrama de estados da Classe "Validador de Documentos"
 ```mermaid
 stateDiagram-v2

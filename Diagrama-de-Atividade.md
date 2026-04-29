@@ -6,7 +6,7 @@
 
 ## Caso de Uso 3 - Reservar Ingresso
 
-<img width="2557" height="2053" alt="diagrama_2" src="https://github.com/user-attachments/assets/87293540-274c-4341-bf59-536262154b9f" />
+<img width="2357" height="1853" alt="diagrama_2" src="https://github.com/user-attachments/assets/082f3efa-af2b-49ce-aed0-7ad29a63127f" />
 
 ## Caso de Uso 4 - Gerenciar Transacao
 

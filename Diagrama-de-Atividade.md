@@ -2,11 +2,11 @@
 
 ## Caso de Uso 1 e 2 - Cadastrar Cliente e Aderir ao Programa de Fidelidade
 
-<img width="1828" height="1360" alt="diagrama_1" src="https://github.com/user-attachments/assets/557c02be-af1c-4a28-88da-e526ede56eae" />
+<img width="2328" height="1860" alt="diagrama_1" src="https://github.com/user-attachments/assets/557c02be-af1c-4a28-88da-e526ede56eae" />
 
 ## Caso de Uso 3 - Reservar Ingresso
 
-<img width="2357" height="1853" alt="diagrama_2" src="https://github.com/user-attachments/assets/87293540-274c-4341-bf59-536262154b9f" />
+<img width="2557" height="2053" alt="diagrama_2" src="https://github.com/user-attachments/assets/87293540-274c-4341-bf59-536262154b9f" />
 
 ## Caso de Uso 4 - Gerenciar Transacao
 

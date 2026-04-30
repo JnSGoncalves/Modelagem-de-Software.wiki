@@ -197,20 +197,29 @@ sequenceDiagram
     participant DB as Banco de Dados
 
     Admin->>App: Acessa "Cadastrar Administrador"
+    activate App
     App->>Sistema: Solicita formulário de cadastro
+    activate Sistema
     Sistema-->>App: Retorna formulário
-    Admin->>App: Preenche dados (CPF, Nome, etc.) e confirma
-    App->>Sistema: Envia dados para validação (CPF único)
+    deactivate Sistema
+
+    Admin->>App: Preenche dados e confirma
+    App->>Sistema: Envia dados para validação
+    activate Sistema
     
     alt Dados Válidos
         Sistema->>DB: Salva novo Administrador
+        activate DB
         DB-->>Sistema: Confirma gravação
+        deactivate DB
         Sistema-->>App: Exibe mensagem de sucesso
-        App-->>Admin: Cadastro realizado com sucesso
-    else CPF Inválido ou Já Cadastrado
-        Sistema-->>App: Notifica erro (CPF duplicado/inválido)
-        App-->>Admin: Exibe mensagem de erro e retorna ao formulário
+    else CPF inválido ou duplicado
+        Sistema-->>App: Notifica erro
     end
+
+    deactivate Sistema
+    App-->>Admin: Exibe resultado
+    deactivate App
 ```
 
 ## UC-07 Cadastrar Cinema
@@ -222,12 +231,19 @@ sequenceDiagram
     participant Sistema as Sistema
 
     Admin->>App: Seleciona "Cadastrar Cinema"
-    App->>Sistema: Solicita formulário de cinema
-    Admin->>App: Preenche Nome e Endereço
-    Admin->>App: Confirma cadastro
-    App->>Sistema: Valida informações e verifica duplicidade
-    Sistema->>Sistema: Armazena dados do cinema
-    Sistema-->>Admin: Confirmação de cinema cadastrado
+    activate App
+    App->>Sistema: Solicita formulário
+    activate Sistema
+    Sistema-->>App: Retorna formulário
+    deactivate Sistema
+
+    Admin->>App: Preenche dados e confirma
+    App->>Sistema: Envia dados
+    activate Sistema
+    Sistema->>Sistema: Valida e armazena dados
+    Sistema-->>Admin: Confirmação de cadastro
+    deactivate Sistema
+    deactivate App
 ```
 
 ## UC-08 Gerenciar Filme
@@ -240,15 +256,23 @@ sequenceDiagram
     participant Ancine as AncineAPI
 
     Admin->>App: Seleciona "Gerenciar Filme"
-    App->>Sistema: Solicita lista de filmes
-    Sistema->>Ancine: Consulta lista oficial de títulos
-    Ancine-->>Sistema: Retorna títulos disponíveis
-    Sistema-->>App: Exibe lista de filmes
-    Admin->>App: Escolhe ação (Cadastrar/Editar/Remover)
-    Admin->>App: Informa/Confirma dados do filme
-    App->>Sistema: Valida dados
-    Sistema->>Sistema: Realiza operação (CRUD)
-    Sistema-->>Admin: Mensagem de confirmação de sucesso
+    activate App
+    App->>Sistema: Solicita lista
+    activate Sistema
+    Sistema->>Ancine: Consulta filmes
+    activate Ancine
+    Ancine-->>Sistema: Retorna títulos
+    deactivate Ancine
+    Sistema-->>App: Exibe lista
+    deactivate Sistema
+
+    Admin->>App: Escolhe ação
+    App->>Sistema: Envia dados
+    activate Sistema
+    Sistema->>Sistema: Executa CRUD
+    Sistema-->>Admin: Confirma sucesso
+    deactivate Sistema
+    deactivate App
 ```
 
 ## UC-09 Gerenciar Sessão
@@ -260,22 +284,30 @@ sequenceDiagram
     participant Sistema as Sistema
 
     Admin->>App: Seleciona "Gerenciar Sessão"
-    App->>Sistema: Solicita lista de sessões
-    Sistema-->>App: Exibe sessões cadastradas
-    Admin->>App: Seleciona ação e informa dados (Filme, Sala, Horário)
-    App->>Sistema: Envia dados para validação
+    activate App
+    App->>Sistema: Solicita sessões
+    activate Sistema
+    Sistema-->>App: Lista sessões
+    deactivate Sistema
+
+    Admin->>App: Informa dados
+    App->>Sistema: Envia para validação
+    activate Sistema
     
     critical Validação de Conflito
-        Sistema->>Sistema: Verifica disponibilidade da Sala no horário
+        Sistema->>Sistema: Verifica disponibilidade
     end
 
-    alt Sem Conflitos
-        Sistema->>Sistema: Salva/Atualiza Sessão
-        Sistema-->>Admin: Alterações salvas com sucesso
-    else Conflito de Horário ou Dados Inválidos
-        Sistema-->>App: Notifica erro de conflito
-        App-->>Admin: Exibe erro e retorna ao início
+    alt Sem conflitos
+        Sistema->>Sistema: Salva sessão
+        Sistema-->>Admin: Sucesso
+    else Com conflito
+        Sistema-->>App: Notifica erro
+        App-->>Admin: Exibe erro
     end
+
+    deactivate Sistema
+    deactivate App
 ```
 
 ## UC-10 Gerenciar Melhores Assentos
@@ -287,14 +319,22 @@ sequenceDiagram
     participant Sistema as Sistema
     participant Sala as Sala / Sessão
 
-    Admin->>App: Seleciona "Gerenciar Melhores Assentos"
-    App->>Sistema: Solicita mapa de assentos da sessão
-    Sistema->>Sala: Consulta disponibilidade física
-    Sala-->>App: Retorna mapa de assentos
-    Admin->>App: Ajusta assentos preferenciais
-    App->>Sistema: Solicita gravação da configuração
-    Sistema->>Sistema: Valida disponibilidade dos assentos escolhidos
-    Sistema-->>Admin: Exibe confirmação de salvamento
+    Admin->>App: Seleciona opção
+    activate App
+    App->>Sistema: Solicita mapa
+    activate Sistema
+    Sistema->>Sala: Consulta assentos
+    activate Sala
+    Sala-->>App: Retorna mapa
+    deactivate Sala
+
+    Admin->>App: Ajusta assentos
+    App->>Sistema: Solicita gravação
+    Sistema->>Sistema: Valida disponibilidade
+    Sistema-->>Admin: Confirma salvamento
+
+    deactivate Sistema
+    deactivate App
 ```
 
 ## UC-11 Emitir Relatório Consolidado
@@ -304,15 +344,22 @@ sequenceDiagram
     actor Admin as Administrador
     participant App as Interface Admin.
     participant Sistema as Sistema
-    participant Relatorio as Relatorio (Classe)
+    participant Relatorio as Relatorio
 
-    Admin->>App: Seleciona "Emitir Relatório Consolidado"
-    App->>Sistema: Solicita consolidação de dados (Período/Tipo)
-    Sistema->>Sistema: Reúne dados de Vendas, Renda e Ingressos
-    Sistema->>Relatorio: Instancia e gera relatório específico
-    Relatorio-->>Sistema: Retorna documento/dados formatados
-    Sistema-->>App: Exibe relatório consolidado
-    App-->>Admin: Apresenta resultados na tela
+    Admin->>App: Solicita relatório
+    activate App
+    App->>Sistema: Envia parâmetros
+    activate Sistema
+    Sistema->>Sistema: Consolida dados
+    Sistema->>Relatorio: Gera relatório
+    activate Relatorio
+    Relatorio-->>Sistema: Retorna dados
+    deactivate Relatorio
+    Sistema-->>App: Exibe relatório
+    deactivate Sistema
+
+    App-->>Admin: Apresenta resultado
+    deactivate App
 ```
 
 ## UC-12 Listar Filmes
@@ -322,15 +369,20 @@ sequenceDiagram
     participant Sistema as Sistema
     participant Ancine as AncineAPI
 
-    Sistema->>Ancine: Solicita lista oficial de filmes cadastrados
+    Sistema->>Ancine: Solicita filmes
+    activate Sistema
+    activate Ancine
     
-    alt Filmes Disponíveis
-        Ancine-->>Sistema: Envia lista de filmes (Títulos e Registros)
-        Sistema->>Sistema: Exibe/Disponibiliza lista para o Administrador
-    else Sem Filmes
-        Ancine-->>Sistema: Retorna lista vazia
-        Sistema->>Sistema: Informa ausência de títulos e encerra fluxo
+    alt Filmes disponíveis
+        Ancine-->>Sistema: Retorna lista
+        Sistema->>Sistema: Exibe filmes
+    else Sem filmes
+        Ancine-->>Sistema: Lista vazia
+        Sistema->>Sistema: Informa ausência
     end
+
+    deactivate Ancine
+    deactivate Sistema
 ```
 
 ## UC-13 Receber Relatórios

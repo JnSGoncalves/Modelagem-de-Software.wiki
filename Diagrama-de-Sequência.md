@@ -1,4 +1,4 @@
-## UC-01
+## UC-01 Cadastrar Clientes
 
 ```mermaid
 sequenceDiagram
@@ -34,7 +34,7 @@ sequenceDiagram
     deactivate Sistema
 ```
 
-## UC-02
+## UC-02 Cadastrar no Programa de Fidelidade
 
 ```mermaid
 sequenceDiagram
@@ -67,7 +67,7 @@ sequenceDiagram
     deactivate Sistema
 ```
 
-## UC-03
+## UC-03 Reservar Ingresso
 
 ```mermaid
 sequenceDiagram
@@ -118,7 +118,7 @@ sequenceDiagram
     deactivate Sistema
 ```
 
-## UC-04
+## UC-04 Gerenciar transação.
 
 ```mermaid
 sequenceDiagram
@@ -146,7 +146,7 @@ sequenceDiagram
     deactivate SistemaPagamento
 ```
 
-## UC-05
+## UC-05 Visualizar Ingressos Reservados
 
 ```mermaid
 sequenceDiagram
@@ -187,7 +187,7 @@ sequenceDiagram
     end
 ```
 
-## UC-06
+## UC-06 Cadastrar Administrador
 
 ```mermaid
 sequenceDiagram
@@ -213,7 +213,7 @@ sequenceDiagram
     end
 ```
 
-## UC-07
+## UC-07 Cadastrar Cinema
 
 ```mermaid
 sequenceDiagram
@@ -230,7 +230,7 @@ sequenceDiagram
     Sistema-->>Admin: Confirmação de cinema cadastrado
 ```
 
-## UC-08
+## UC-08 Gerenciar Filme
 
 ```mermaid
 sequenceDiagram
@@ -251,7 +251,7 @@ sequenceDiagram
     Sistema-->>Admin: Mensagem de confirmação de sucesso
 ```
 
-## UC-09
+## UC-09 Gerenciar Sessão
 
 ```mermaid
 sequenceDiagram
@@ -278,7 +278,7 @@ sequenceDiagram
     end
 ```
 
-## UC-10
+## UC-10 Gerenciar Melhores Assentos
 
 ```mermaid
 sequenceDiagram
@@ -297,7 +297,7 @@ sequenceDiagram
     Sistema-->>Admin: Exibe confirmação de salvamento
 ```
 
-## UC-11
+## UC-11 Emitir Relatório Consolidado
 
 ```mermaid
 sequenceDiagram
@@ -315,7 +315,7 @@ sequenceDiagram
     App-->>Admin: Apresenta resultados na tela
 ```
 
-## UC-12
+## UC-12 Listar Filmes
 
 ```mermaid
 sequenceDiagram
@@ -333,7 +333,7 @@ sequenceDiagram
     end
 ```
 
-## UC-13
+## UC-13 Receber Relatórios
 
 ```mermaid
 sequenceDiagram
